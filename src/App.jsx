@@ -1,4 +1,11 @@
-import { appProjects, tweakProjects } from './projects.js';
+import { useEffect, useState } from 'react';
+import {
+  appProjects,
+  byIconThenName,
+  fetchNewAptPackages,
+  toolProjects,
+  tweakProjects,
+} from './projects.js';
 
 function ArrowUpRight({ className = '' }) {
   return (
@@ -21,13 +28,15 @@ function ArrowUpRight({ className = '' }) {
 }
 
 function ProjectIcon({ item }) {
-  if (!item.icon) {
+  const [failed, setFailed] = useState(false);
+
+  if (!item.icon || failed) {
     return (
       <span
         aria-hidden="true"
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-black/5 bg-neutral-100 text-base font-semibold text-neutral-400 dark:border-white/10 dark:bg-neutral-800 dark:text-neutral-500"
       >
-        {item.name[0]}
+        {item.name[0].toUpperCase()}
       </span>
     );
   }
@@ -39,7 +48,8 @@ function ProjectIcon({ item }) {
       width="40"
       height="40"
       loading="lazy"
-      className="h-10 w-10 shrink-0 rounded-[10px] border border-black/5 dark:border-white/10"
+      onError={() => setFailed(true)}
+      className="h-10 w-10 shrink-0 rounded-[10px] border border-black/5 object-cover dark:border-white/10"
     />
   );
 }
@@ -51,14 +61,22 @@ function ProjectCard({ item }) {
       href={item.href}
       target="_blank"
       rel="noreferrer"
+      title={item.description || undefined}
     >
       <ProjectIcon item={item} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-semibold text-neutral-900 dark:text-neutral-50">
-          {item.name}
+        <span className="flex items-center gap-1.5">
+          <span className="truncate text-[15px] font-semibold text-neutral-900 dark:text-neutral-50">
+            {item.name}
+          </span>
+          {item.description && (
+            <span className="shrink-0 rounded-full border border-black/10 px-1.5 py-px text-[10px] font-medium text-neutral-500 dark:border-white/10 dark:text-neutral-400">
+              {item.source}
+            </span>
+          )}
         </span>
-        <span className="mt-0.5 block text-[13px] text-neutral-500 dark:text-neutral-400">
-          {item.source}
+        <span className="mt-0.5 block truncate text-[13px] text-neutral-500 dark:text-neutral-400">
+          {item.description || item.source}
         </span>
       </span>
       <ArrowUpRight className="shrink-0 text-neutral-300 transition duration-200 group-hover:text-neutral-900 dark:text-neutral-600 dark:group-hover:text-neutral-50" />
@@ -82,9 +100,37 @@ function ProjectSection({ id, label, projects, delayClass }) {
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {projects.map((project) => (
-          <ProjectCard item={project} key={project.name} />
+          <ProjectCard item={project} key={project.slug || project.name} />
         ))}
       </div>
+    </section>
+  );
+}
+
+function RepositoryCard() {
+  return (
+    <section className="reveal reveal-2" aria-label="Package Source">
+      <a
+        className="group flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 no-underline transition duration-200 hover:-translate-y-0.5 hover:border-black/30 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-neutral-900 dark:hover:border-white/30 dark:hover:shadow-none"
+        href="irisin://repository/add?url=https://apt.owngoal.dev"
+      >
+        <img
+          src="/icons/irisin.png"
+          alt=""
+          width="44"
+          height="44"
+          className="h-11 w-11 shrink-0 rounded-[11px] border border-black/10 object-cover dark:border-white/10"
+        />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-semibold text-neutral-900 dark:text-neutral-50">
+            Add to Irisin
+          </span>
+          <span className="mt-0.5 block truncate text-[13px] text-neutral-500 dark:text-neutral-400">
+            apt.owngoal.dev
+          </span>
+        </span>
+        <ArrowUpRight className="shrink-0 text-neutral-400 transition duration-200 group-hover:text-neutral-900 dark:text-neutral-500 dark:group-hover:text-neutral-50" />
+      </a>
     </section>
   );
 }
@@ -104,6 +150,30 @@ function FooterLink({ href, children }) {
 }
 
 export default function App() {
+  const [apps, setApps] = useState(appProjects);
+  const [tweaks, setTweaks] = useState(tweakProjects);
+  const [tools, setTools] = useState(toolProjects);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchNewAptPackages(controller.signal)
+      .then((extra) => {
+        if (extra.apps.length > 0) {
+          setApps([...appProjects, ...extra.apps].sort(byIconThenName));
+        }
+        if (extra.tweaks.length > 0) {
+          setTweaks([...tweakProjects, ...extra.tweaks].sort(byIconThenName));
+        }
+        if (extra.tools.length > 0) {
+          setTools([...toolProjects, ...extra.tools].sort(byIconThenName));
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <div className="min-h-dvh bg-neutral-50 font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-50">
       <a
@@ -149,28 +219,35 @@ export default function App() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-5xl px-6">
-        <section className="reveal reveal-1 pt-14 pb-16 text-center sm:pt-20">
+        <section className="reveal reveal-1 pt-14 pb-12 text-center sm:pt-20">
           <h1 className="mx-auto text-[clamp(1.3rem,2.9vw,2rem)] leading-tight font-bold tracking-tight text-balance md:whitespace-nowrap">
-            High-Quality Apps &amp; Tweaks for iCFW
+            High-Quality Apps, Tweaks &amp; Tools for iCFW
           </h1>
         </section>
 
         <div className="mx-auto flex max-w-3xl flex-col gap-12 pb-8">
+          <RepositoryCard />
           <ProjectSection
             id="apps-title"
             label="Apps"
-            projects={appProjects}
+            projects={apps}
             delayClass="reveal-2"
           />
           <ProjectSection
             id="tweaks-title"
             label="Tweaks"
-            projects={tweakProjects}
+            projects={tweaks}
             delayClass="reveal-3"
+          />
+          <ProjectSection
+            id="tools-title"
+            label="Tools"
+            projects={tools}
+            delayClass="reveal-4"
           />
         </div>
 
-        <footer className="reveal reveal-4 border-t border-black/5 py-10 text-center text-[13px] text-neutral-400 dark:border-white/5 dark:text-neutral-500">
+        <footer className="reveal reveal-5 border-t border-black/5 py-10 text-center text-[13px] text-neutral-400 dark:border-white/5 dark:text-neutral-500">
           <p className="m-0">
             OwnGoal Studio © {new Date().getFullYear()}
             <span aria-hidden="true" className="mx-2">
