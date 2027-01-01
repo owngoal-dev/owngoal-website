@@ -73,6 +73,12 @@ export const appProjects = [
     'https://owngoal-dev.github.io/Inspector/icon.png',
   ),
   aptPackage(
+    'IODump',
+    'owngoal-dev/IODump',
+    'Export sanitized Apple IODeviceTree (.iotd) archives from real iOS devices',
+    'https://owngoal-dev.github.io/IODump/icon.png',
+  ),
+  aptPackage(
     'Irisin',
     'Lakr233/Irisin',
     'APT package manager for jailbroken iOS 15 and later',
@@ -174,6 +180,7 @@ const KNOWN_NON_MANIFEST_SLUGS = new Set([
   'owngoal-dev/dynamicpatches',
   'owngoal-dev/ellekit',
   'owngoal-dev/icli',
+  'owngoal-dev/igvt-font-maple-mono-cn',
   'owngoal-dev/libcephei',
   'owngoal-dev/libsandy',
   'owngoal-dev/mako',
