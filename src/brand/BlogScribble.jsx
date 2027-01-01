@@ -3,7 +3,7 @@ import { sample, spline } from './lettering.js';
 // A note scrawled under the Blog link: "Write Ups" and an arrow up to it.
 // Same pen and units as the wordmark (x-height 100, baseline 0, y up).
 
-const at = (dx, knots) => knots.map(([x, y, o]) => [x + dx, y, o]);
+const at = (dx, knots, dy = 0) => knots.map(([x, y, o]) => [x + dx, y + dy, o]);
 
 const W = [[0, 204, { o: 282 }], [44, 2, { d: 10 }], [84, 132, { c: 1, i: 82, o: 276 }], [124, 0, { d: 8 }], [178, 214, { i: 78 }]];
 const r = [[0, 96, { o: 275 }], [10, 0, { c: 1, i: 272, o: 88 }], [34, 80], [70, 90]];
@@ -22,9 +22,9 @@ const head = [[446, 508], [508, 570, { c: 1, i: 42, o: 300 }], [562, 496]];
 
 // In writing order.
 const strokes = [
-  W, at(226, r), at(322, i), at(322, dot), at(374, t), at(374, bar), at(460, e),
-  at(632, U), at(826, p), at(940, s),
-  shaft, head,
+  W, at(242, r), at(354, i), at(354, dot), at(422, t), at(422, bar), at(524, e),
+  at(722, U), at(932, p), at(1062, s),
+  at(70, shaft, 150), at(70, head, 150),
 ];
 
 const SPEED = 3600; // units per second
@@ -48,11 +48,11 @@ const paths = strokes.map((knots) => {
 export default function BlogScribble() {
   return (
     <svg
-      className="scribble absolute top-full left-1/2 h-16 w-auto -translate-x-1/2 -rotate-6"
-      viewBox="-20 -590 1050 710"
+      className="scribble absolute top-full left-1/2 mt-1.5 h-10 w-auto -translate-x-1/2 -rotate-6"
+      viewBox="-20 -750 1180 870"
       fill="none"
       stroke="currentColor"
-      strokeWidth="20"
+      strokeWidth="27"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
