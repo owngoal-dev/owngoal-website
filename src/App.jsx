@@ -120,8 +120,11 @@ function RelaxinLink() {
           height="20"
           className="h-5 w-5 shrink-0 rounded-[5px] border border-black/10 object-cover dark:border-white/10"
         />
-        Jailbreak with Relaxin
-        <ArrowUpRight className="shrink-0 text-neutral-400 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900 dark:text-neutral-500 dark:group-hover:text-neutral-50" />
+        <span className="inline-flex items-baseline gap-1.5">
+          Jailbreak with Relaxin
+          {/* Shifted by the blank space under the drawing, so its foot sits on the baseline. */}
+          <ArrowUpRight className="shrink-0 translate-y-[3.44px] text-neutral-400 transition-colors duration-200 group-hover:text-neutral-900 dark:text-neutral-500 dark:group-hover:text-neutral-50" />
+        </span>
       </a>
     </section>
   );
