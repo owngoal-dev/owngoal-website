@@ -104,30 +104,50 @@ function ProjectSection({ id, category, label, projects, delayClass }) {
   );
 }
 
-function RepositoryCard() {
+function FeaturedCard({ href, icon, title, subtitle }) {
+  const external = href.startsWith('http');
+
   return (
-    <section className="reveal reveal-2" aria-label="Package Source">
-      <a
-        className="group flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 no-underline transition duration-200 hover:-translate-y-0.5 hover:border-black/30 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-neutral-900 dark:hover:border-white/30 dark:hover:shadow-none"
-        href="irisin://repository/add?url=https://apt.owngoal.dev"
-      >
-        <img
-          src="/icons/irisin.png"
-          alt=""
-          width="44"
-          height="44"
-          className="h-11 w-11 shrink-0 rounded-[11px] border border-black/10 object-cover dark:border-white/10"
-        />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-semibold text-neutral-900 dark:text-neutral-50">
-            Add to Irisin
-          </span>
-          <span className="mt-0.5 block truncate text-[13px] text-neutral-500 dark:text-neutral-400">
-            apt.owngoal.dev
-          </span>
+    <a
+      className="group flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 no-underline transition duration-200 hover:-translate-y-0.5 hover:border-black/30 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-neutral-900 dark:hover:border-white/30 dark:hover:shadow-none"
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+    >
+      <img
+        src={icon}
+        alt=""
+        width="44"
+        height="44"
+        className="h-11 w-11 shrink-0 rounded-[11px] border border-black/10 object-cover dark:border-white/10"
+      />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[15px] font-semibold text-neutral-900 dark:text-neutral-50">
+          {title}
         </span>
-        <ArrowUpRight className="shrink-0 text-neutral-400 transition duration-200 group-hover:text-neutral-900 dark:text-neutral-500 dark:group-hover:text-neutral-50" />
-      </a>
+        <span className="mt-0.5 block truncate text-[13px] text-neutral-500 dark:text-neutral-400">
+          {subtitle}
+        </span>
+      </span>
+      <ArrowUpRight className="shrink-0 text-neutral-400 transition duration-200 group-hover:text-neutral-900 dark:text-neutral-500 dark:group-hover:text-neutral-50" />
+    </a>
+  );
+}
+
+function FeaturedLinks() {
+  return (
+    <section className="reveal reveal-2 flex flex-col gap-3" aria-label="Get started">
+      <FeaturedCard
+        href="https://relaxin.owngoal.dev"
+        icon="/icons/relaxin.png"
+        title="Jailbreak with Relaxin"
+        subtitle="relaxin.owngoal.dev"
+      />
+      <FeaturedCard
+        href="irisin://repository/add?url=https://apt.owngoal.dev"
+        icon="/icons/irisin.png"
+        title="Add to Irisin"
+        subtitle="apt.owngoal.dev"
+      />
     </section>
   );
 }
@@ -228,8 +248,8 @@ export default function App() {
       <Members />
 
       <main id="main" className="after-intro mx-auto w-full max-w-5xl px-6">
-        <div className="mx-auto flex max-w-3xl flex-col gap-12 pb-8">
-          <RepositoryCard />
+        <div className="mx-auto flex max-w-3xl flex-col gap-12 pb-20">
+          <FeaturedLinks />
           <ProjectSection
             id="apps-title"
             category="apps"

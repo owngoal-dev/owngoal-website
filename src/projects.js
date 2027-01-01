@@ -1,24 +1,28 @@
 // Every release shown on the site, grouped into Apps, Tweaks, and Tools.
 //
-// Havoc packages use icons from /public/icons/<slug>.png; APT packages include
+// Havoc packages use icons from /public/icons/<slug>.png and their Havoc tagline;
+// TrollStore builds are listed for Troll* apps, jailbreak builds for the rest
+// when a product ships both. APT packages include
 // curated metadata from apt.owngoal.dev and live-sync newly added repos;
-// GitHub-only projects pass an explicit icon path or null for
-// the category's default icon.
+// GitHub-only projects use the repo description and pass an explicit icon path
+// or null for the category's default icon.
 
-function havocPackage(name, slug) {
+function havocPackage(name, slug, description) {
   return {
     name,
     href: `https://havoc.app/package/${slug}`,
     source: 'Havoc',
+    description,
     icon: `/icons/${slug}.png`,
   };
 }
 
-function githubRepo(name, icon = null) {
+function githubRepo(name, description, icon = null) {
   return {
     name,
     href: `https://github.com/owngoal-dev/${name}`,
     source: 'GitHub',
+    description,
     icon,
   };
 }
@@ -54,7 +58,7 @@ export const appProjects = [
     'An on-device IDE where an agent writes, builds and installs tweaks.',
     'https://owngoal-dev.github.io/Apelin/icon.png',
   ),
-  githubRepo('DayNightSwitch'),
+  havocPackage('AutoRun', 'autorun', 'Keep your everyday apps ready.'),
   aptPackage(
     'Fila',
     'owngoal-dev/Fila',
@@ -85,10 +89,42 @@ export const appProjects = [
     'APT package manager for jailbroken iOS 15 and later',
     '/icons/irisin.png',
   ),
-  havocPackage('Letterpress', 'letterpress'),
-  githubRepo('TrollNFC', '/icons/trollnfc.png'),
-  havocPackage('TrollRecorder', 'trollrecorder'),
-  havocPackage('TrollVNC', 'trollvnc'),
+  havocPackage('Letterpress', 'letterpress', 'An awesome music visualizer.'),
+  havocPackage(
+    'Reveil',
+    'reveil',
+    'Bringing back the most advanced system and security analysis tool.',
+  ),
+  havocPackage(
+    'SF Symbols Preview',
+    'sfsymbols',
+    'Choose icons to use in your apps or tweaks everywhere.',
+  ),
+  havocPackage(
+    'TrollFools',
+    'trollfools',
+    'In-place tweak injection with insert_dylib and ChOma.',
+  ),
+  githubRepo(
+    'TrollNFC',
+    'A versatile tool for reading, writing, managing, and emulating NFC cards on your iPhone.',
+    '/icons/trollnfc.png',
+  ),
+  havocPackage(
+    'TrollRecorder',
+    'trollrecorder',
+    'Record your phone calls like never before.',
+  ),
+  havocPackage(
+    'TrollSpeed',
+    'trollspeed',
+    'Shows upload & download speed below the status bar.',
+  ),
+  havocPackage(
+    'TrollVNC',
+    'trollvnc',
+    'Fast, feature-rich VNC server for iOS: remote control made simple.',
+  ),
   aptPackage(
     'Xrash',
     'owngoal-dev/Xrash',
@@ -98,31 +134,81 @@ export const appProjects = [
 ].sort(byIconThenName);
 
 export const tweakProjects = [
-  havocPackage('ColorfulWallpaperX', 'colorfulx'),
+  havocPackage(
+    'ColorfulWallpaperX',
+    'colorfulx',
+    'Dynamic wallpaper with colorful effects.',
+  ),
+  githubRepo(
+    'DayNightSwitch',
+    'Dribbble inspired switch for day and night status',
+  ),
   aptPackage(
     'DuoStatusRing',
     'owngoal-dev/DuoStatusRing',
     'Fold the status bar into a ring when the Dynamic Island splits.',
     'https://owngoal-dev.github.io/DuoStatusRing/icon.png',
   ),
-  havocPackage('IconRestore', 'iconrestore'),
-  havocPackage('Kayoko', 'kayoko'),
+  havocPackage('Fizz', 'fizz', 'Spread two fingers. Watch the badges go.'),
+  havocPackage(
+    'IconRestore',
+    'iconrestore',
+    'Save and restore the layout of your icons.',
+  ),
+  havocPackage(
+    'Kayoko',
+    'kayoko',
+    'A smarter clipboard experience that stays close whenever you need it.',
+  ),
   aptPackage(
     'LookInsideTweak',
     'LookInsideApp/LookInside-Tweak',
     'Load LookInside Server into the apps you choose, so LookInside on your Mac can inspect them over USB.',
     'https://lookinsideapp.github.io/LookInside-Tweak/icon.png',
   ),
-  havocPackage('NoRedirect', 'noredirect'),
-  havocPackage('OhMyInsets', 'ohmyinsets'),
-  havocPackage('RemoveWidgetBackground', 'removewidgetbg'),
-  githubRepo('Rose'),
-  havocPackage('SingleMute', 'singlemute'),
-  havocPackage('SingleVPN', 'singlevpn'),
-  havocPackage('Touch-Viz', 'touchvis'),
-  havocPackage('WriteNow', 'writenow'),
-  githubRepo('WTVRBGLauncher'),
-  havocPackage('XXTouchElite', 'xxtouchelite'),
+  havocPackage(
+    'NoRedirect',
+    'noredirect',
+    'Stop specified apps from redirecting to App Store, Safari or other apps.',
+  ),
+  havocPackage(
+    'OhMyInsets',
+    'ohmyinsets',
+    'Customize columns of CC and paddings of the status bar.',
+  ),
+  havocPackage('PanoramicView', 'panoramic', 'A screen twice as tall.'),
+  havocPackage(
+    'RemoveWidgetBackground',
+    'removewidgetbg',
+    'Remove the background of any app widgets on the home screen.',
+  ),
+  githubRepo(
+    'Rose',
+    'The most advanced and feature rich system wide haptic feedback tweak',
+  ),
+  havocPackage(
+    'SingleMute',
+    'singlemute',
+    'Just a single mute icon on the status bar of iOS.',
+  ),
+  havocPackage(
+    'SingleVPN',
+    'singlevpn',
+    'Combine VPN state and wireless state into one icon.',
+  ),
+  havocPackage('Touch-Viz', 'touchvis', 'Visualize your touch interactions!'),
+  havocPackage(
+    'Unseen',
+    'unseen',
+    'Keeps screenshots and recordings under your control.',
+  ),
+  havocPackage('WriteNow', 'writenow', 'AI tool within your hands.'),
+  githubRepo('WTVRBGLauncher', '中文输入法语音转文字免跳转插件'),
+  havocPackage(
+    'XXTouchElite',
+    'xxtouchelite',
+    'Full-Fledged Automation Framework for Jailbroken iOS.',
+  ),
 ].sort(byIconThenName);
 
 export const toolProjects = [
