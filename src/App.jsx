@@ -228,9 +228,8 @@ export default function App() {
         </nav>
       </header>
 
-      <Hero onSettled={setSettled}>
-        <Members />
-      </Hero>
+      <Hero onSettled={setSettled} />
+      <Members />
 
       <main id="main" className="after-intro mx-auto w-full max-w-5xl px-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-12 pb-8">

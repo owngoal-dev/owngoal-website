@@ -5,7 +5,7 @@ const HEADER = 64;
 const CHEER = 3.5; // seconds of cheering before it dies down
 const CALM = 1.5;
 
-export default function Hero({ onSettled, children }) {
+export default function Hero({ onSettled }) {
   const section = useRef(null);
   const canvas = useRef(null);
 
@@ -87,7 +87,6 @@ export default function Hero({ onSettled, children }) {
     <section ref={section} className="hero" style={{ height: `calc(100svh - ${HEADER}px)` }}>
       <h1 className="sr-only">OwnGoal Studio: apps, tweaks and tools for iCFW</h1>
       <canvas ref={canvas} aria-hidden="true" />
-      {children}
     </section>
   );
 }

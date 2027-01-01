@@ -122,12 +122,12 @@ function buildLetters(compact) {
     strokes,
     left: o0 - WEIGHT / 2,
     right: (compact ? o1 : s1 + dx) + WEIGHT / 2,
-    top: -560, // the flags; the letters themselves stop at -310
+    top: -620, // the flags; the letters themselves stop at -310
     bottom: 165,
     // Floating clear of the lettering, one in each top corner.
     flags: [
-      { x: o0 + 66, y: -345 },
-      { x: (compact ? o1 : s1 + dx) - 66, y: -345, flip: true },
+      { x: o0 + 66, y: -405 },
+      { x: (compact ? o1 : s1 + dx) - 66, y: -405, flip: true },
     ],
   };
 }
