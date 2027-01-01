@@ -53,7 +53,7 @@ export default function Hero({ onSettled }) {
       const busy = time < scene.duration || energy() > 0;
       frame = busy ? requestAnimationFrame(tick) : 0;
     };
-    // Hovering or tapping the hero gets the flags going again.
+    // Hovering or tapping the hero gets the flag going again.
     const cheer = () => {
       if (still) return;
       cheerUntil = Math.max(cheerUntil, time + CHEER - 1);

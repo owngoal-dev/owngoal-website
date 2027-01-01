@@ -1,4 +1,4 @@
-import { drawFlag } from './flags.js';
+import { drawFlag } from './flag.js';
 import { goalBall, ownGoal, sample, studio } from './lettering.js';
 
 // Timeline, in seconds. The ball is simply there; at KICKOFF it rolls into the
@@ -8,7 +8,7 @@ const ROLL = 0.75;
 const WRITE = 1.25; // both words at once
 const PEN_LIFT = 0.03;
 const SETTLE = 0.5;
-const FLAGS = [0.45, 1.35]; // start and finish, after KICKOFF
+const FLAG = [0.45, 1.35]; // start and finish, after KICKOFF
 
 // Matches the card column: max-w-3xl inside px-6.
 const CONTENT = 768;
@@ -118,17 +118,17 @@ function buildLetters(compact) {
     }
   }
   const strokes = lines.flat();
+  const left = o0 - WEIGHT / 2;
+  const right = (compact ? o1 : s1 + dx) + WEIGHT / 2;
   return {
     strokes,
-    left: o0 - WEIGHT / 2,
-    right: (compact ? o1 : s1 + dx) + WEIGHT / 2,
-    top: -620, // the flags; the letters themselves stop at -310
+    left,
+    right,
+    top: -620, // the flag; the letters themselves stop at -310
     bottom: 165,
-    // Floating clear of the lettering, one in each top corner.
-    flags: [
-      { x: o0 + 66, y: -405 },
-      { x: (compact ? o1 : s1 + dx) - 66, y: -405, flip: true },
-    ],
+    // Floating clear of the lettering, centred 35% of the way along it. The
+    // cloth flies to the right, so the foot of the stick sits left of centre.
+    flag: { x: mix(left, right, 0.35) - 45, y: -405 },
   };
 }
 
@@ -165,11 +165,8 @@ export function createScene(width, viewport) {
       ctx.stroke();
     }
 
-    L.flags.forEach((flag, i) => {
-      const from = KICKOFF + FLAGS[0] + i * 0.12;
-      const p = span(t, from, from + FLAGS[1] - FLAGS[0]);
-      drawFlag(ctx, { ...flag, p, phase: phase + i * 1.9, energy });
-    });
+    const p = span(t, KICKOFF + FLAG[0], KICKOFF + FLAG[1]);
+    drawFlag(ctx, { ...L.flag, p, phase, energy });
 
     const q = inOut(span(t, KICKOFF, KICKOFF + ROLL));
     const since = Math.max(0, t - knock);
@@ -186,7 +183,7 @@ export function createScene(width, viewport) {
   return {
     height,
     settledHeight: Math.round(tall + (compact ? 136 : 200)),
-    duration: Math.max(KICKOFF + WRITE, KICKOFF + FLAGS[1] + 0.12, knock + SETTLE * 2),
+    duration: Math.max(KICKOFF + WRITE, KICKOFF + FLAG[1], knock + SETTLE * 2),
     draw,
   };
 }

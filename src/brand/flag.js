@@ -1,6 +1,5 @@
-// Two little flags cheering from the corners, each with a heart.
+// A little flag with a heart, cheering above the lettering.
 // Local units match the letters: 0,0 is the foot of the stick, y points down.
-// Drawn flying to the right; `flip` mirrors it.
 
 const PEN = 20;
 const PINK = '#ff8fab';
@@ -33,12 +32,12 @@ function heart(ctx) {
 }
 
 /** p: 0..1 pop up, then draw the cloth. energy: how hard it is being waved, 0..1. */
-export function drawFlag(ctx, { x, y, flip, p, phase, energy }) {
+export function drawFlag(ctx, { x, y, p, phase, energy }) {
   if (p <= 0) return;
   const pop = overshoot(clamp(p / 0.35));
   ctx.save();
   ctx.translate(x, y - Math.abs(Math.sin(phase)) * energy * 14);
-  ctx.scale(flip ? -pop : pop, pop);
+  ctx.scale(pop, pop);
   ctx.rotate(LEAN + Math.sin(phase) * energy * 0.2);
 
   const at = (u, v) => [
