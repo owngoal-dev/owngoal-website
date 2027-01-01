@@ -117,7 +117,7 @@ export default function App() {
         <a
           href="/"
           className="flex items-center gap-2 no-underline"
-          aria-label="Own Goal Studio home"
+          aria-label="OwnGoal Studio home"
         >
           <img src="/favicon.svg" alt="" width="20" height="20" className="h-5 w-5 dark:invert" />
           <span className="text-sm font-semibold tracking-tight">OwnGoal Studio</span>
