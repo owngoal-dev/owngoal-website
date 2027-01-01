@@ -2,7 +2,8 @@
 //
 // Havoc packages use icons from /public/icons/<slug>.png; APT packages include
 // curated metadata from apt.owngoal.dev and live-sync newly added repos;
-// GitHub-only projects pass an explicit icon path or null for a lettermark.
+// GitHub-only projects pass an explicit icon path or null for
+// the category's default icon.
 
 function havocPackage(name, slug) {
   return {
