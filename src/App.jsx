@@ -6,6 +6,7 @@ import {
   toolProjects,
   tweakProjects,
 } from './projects.js';
+import BlogScribble from './brand/BlogScribble.jsx';
 import CategoryIcon from './brand/CategoryIcon.jsx';
 import Hero from './brand/Hero.jsx';
 import Members from './Members.jsx';
@@ -183,7 +184,7 @@ export default function App() {
         Skip to content
       </a>
 
-      <header className="after-intro mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
+      <header className="after-intro relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
         <a
           href="/"
           className="flex items-center gap-2 no-underline"
@@ -196,12 +197,13 @@ export default function App() {
         </a>
         <nav className="flex items-center gap-5 text-[13px] font-medium text-neutral-600 dark:text-neutral-300">
           <a
-            className="no-underline transition hover:text-neutral-900 dark:hover:text-white"
+            className="relative no-underline transition hover:text-neutral-900 dark:hover:text-white"
             href="https://blog.owngoal.dev"
             target="_blank"
             rel="noreferrer"
           >
             Blog
+            <BlogScribble />
           </a>
           <a
             className="no-underline transition hover:text-neutral-900 dark:hover:text-white"

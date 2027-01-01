@@ -94,9 +94,21 @@ html {
   visibility: hidden;
 }
 
+/* Written stroke by stroke once the intro is over. The gap is longer than the
+   path and the offset overshoots it, so round caps leave no dots beforehand. */
+.scribble path {
+  stroke-dasharray: 1 2;
+  transition: stroke-dashoffset 0s linear;
+}
+
+[data-intro="playing"] .scribble path {
+  stroke-dashoffset: 1.05;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero,
-  .after-intro {
+  .after-intro,
+  .scribble path {
     transition: none;
   }
 }
