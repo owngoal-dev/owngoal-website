@@ -191,7 +191,7 @@ export default function App() {
           aria-label="OwnGoal Studio home"
         >
           <img src="/favicon.svg" alt="" width="20" height="20" className="h-5 w-5 dark:invert" />
-          <span className="hidden text-sm font-semibold tracking-tight sm:inline">
+          <span className="hidden text-sm font-semibold tracking-tight min-[375px]:inline">
             OwnGoal Studio
           </span>
         </a>
@@ -220,12 +220,6 @@ export default function App() {
             rel="noreferrer"
           >
             Discord
-          </a>
-          <a
-            className="no-underline transition hover:text-neutral-900 dark:hover:text-white"
-            href="mailto:not-gonna-reply@owngoal.dev"
-          >
-            Contact
           </a>
         </nav>
       </header>
