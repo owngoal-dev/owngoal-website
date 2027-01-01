@@ -10,7 +10,6 @@ const members = [
   { login: 'Lessica', id: 5410705 },
   { login: 'NyaMisty', id: 5344431 },
   { login: 'Officeyutong', id: 9004058 },
-  { login: 'OwnGoalBot', id: 220928769 },
   { login: 'pattern-f', id: 48882723 },
 ];
 
