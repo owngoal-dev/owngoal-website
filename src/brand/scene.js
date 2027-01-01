@@ -121,7 +121,7 @@ function buildLetters(gap) {
     left,
     right,
     top: -620, // the flag; the letters themselves stop at -310
-    bottom: 165,
+    bottom: 28, // the pen's lower edge on the baseline
     // Floating clear of the lettering, centred 35% of the way along it. The
     // cloth flies to the right, so the foot of the stick sits left of centre.
     flag: { x: mix(left, right, 0.35) - 45, y: -405 },
