@@ -6,6 +6,8 @@ import {
   toolProjects,
   tweakProjects,
 } from './projects.js';
+import CategoryIcon from './brand/CategoryIcon.jsx';
+import Hero from './brand/Hero.jsx';
 
 function ArrowUpRight({ className = '' }) {
   return (
@@ -27,18 +29,11 @@ function ArrowUpRight({ className = '' }) {
   );
 }
 
-function ProjectIcon({ item }) {
+function ProjectIcon({ item, category }) {
   const [failed, setFailed] = useState(false);
 
   if (!item.icon || failed) {
-    return (
-      <span
-        aria-hidden="true"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-black/5 bg-neutral-100 text-base font-semibold text-neutral-400 dark:border-white/10 dark:bg-neutral-800 dark:text-neutral-500"
-      >
-        {item.name[0].toUpperCase()}
-      </span>
-    );
+    return <CategoryIcon category={category} />;
   }
 
   return (
@@ -54,7 +49,7 @@ function ProjectIcon({ item }) {
   );
 }
 
-function ProjectCard({ item }) {
+function ProjectCard({ item, category }) {
   return (
     <a
       className="group flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 no-underline transition duration-200 hover:-translate-y-0.5 hover:border-black/30 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-neutral-900 dark:hover:border-white/30 dark:hover:shadow-none"
@@ -63,7 +58,7 @@ function ProjectCard({ item }) {
       rel="noreferrer"
       title={item.description || undefined}
     >
-      <ProjectIcon item={item} />
+      <ProjectIcon item={item} category={category} />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
           <span className="truncate text-[15px] font-semibold text-neutral-900 dark:text-neutral-50">
@@ -84,7 +79,7 @@ function ProjectCard({ item }) {
   );
 }
 
-function ProjectSection({ id, label, projects, delayClass }) {
+function ProjectSection({ id, category, label, projects, delayClass }) {
   return (
     <section className={`reveal ${delayClass}`} aria-labelledby={id}>
       <div className="mb-4 flex items-baseline justify-between">
@@ -98,9 +93,9 @@ function ProjectSection({ id, label, projects, delayClass }) {
           {String(projects.length).padStart(2, '0')}
         </span>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {projects.map((project) => (
-          <ProjectCard item={project} key={project.slug || project.name} />
+          <ProjectCard item={project} category={category} key={project.slug || project.name} />
         ))}
       </div>
     </section>
@@ -153,6 +148,7 @@ export default function App() {
   const [apps, setApps] = useState(appProjects);
   const [tweaks, setTweaks] = useState(tweakProjects);
   const [tools, setTools] = useState(toolProjects);
+  const [settled, setSettled] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -175,7 +171,10 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-dvh bg-neutral-50 font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+    <div
+      data-intro={settled ? 'done' : 'playing'}
+      className="min-h-dvh bg-neutral-50 font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-50"
+    >
       <a
         className="fixed top-4 left-4 z-50 -translate-y-24 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium transition focus:translate-y-0 dark:border-white/10 dark:bg-neutral-900"
         href="#main"
@@ -183,7 +182,7 @@ export default function App() {
         Skip to content
       </a>
 
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
+      <header className="after-intro mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
         <a
           href="/"
           className="flex items-center gap-2 no-underline"
@@ -218,29 +217,38 @@ export default function App() {
         </nav>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-5xl px-6">
-        <section className="reveal reveal-1 pt-14 pb-12 text-center sm:pt-20">
-          <h1 className="mx-auto text-[clamp(1.3rem,2.9vw,2rem)] leading-tight font-bold tracking-tight text-balance md:whitespace-nowrap">
-            High-Quality Apps, Tweaks &amp; Tools for iCFW
-          </h1>
-        </section>
+      <Hero onSettled={setSettled}>
+        <a
+          className="after-intro absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 px-3 py-2 text-[13px] font-medium text-neutral-500 no-underline hover:text-neutral-900 sm:bottom-8 dark:text-neutral-400 dark:hover:text-white"
+          href="https://blog.owngoal.dev"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Blog
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+      </Hero>
 
+      <main id="main" className="after-intro mx-auto w-full max-w-5xl px-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-12 pb-8">
           <RepositoryCard />
           <ProjectSection
             id="apps-title"
+            category="apps"
             label="Apps"
             projects={apps}
             delayClass="reveal-2"
           />
           <ProjectSection
             id="tweaks-title"
+            category="tweaks"
             label="Tweaks"
             projects={tweaks}
             delayClass="reveal-3"
           />
           <ProjectSection
             id="tools-title"
+            category="tools"
             label="Tools"
             projects={tools}
             delayClass="reveal-4"

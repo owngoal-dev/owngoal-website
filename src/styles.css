@@ -68,3 +68,35 @@ html {
     animation: none;
   }
 }
+
+/* Welcome-screen intro: the ball owns the viewport, then the page rises as the name is written. */
+.hero {
+  position: relative;
+  height: calc(100svh - 64px);
+  transition: height 1100ms cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+.hero canvas {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.after-intro {
+  transition: opacity 800ms ease 150ms;
+}
+
+[data-intro="playing"] .after-intro {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .after-intro {
+    transition: none;
+  }
+}
