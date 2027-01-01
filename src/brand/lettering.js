@@ -135,17 +135,13 @@ const l = [[104, 160], [70, 240, { d: 180 }], [20, 130, { d: 269 }], [66, 0, { d
 
 /**
  * "OwnGoal" with a hole for the ball, which stands in for the "o" in Goal: the
- * line runs into it and out the other side. `gap` is extra room between letters;
- * the joins are part of the curve, so they stretch to cover it.
+ * line runs into it and out the other side.
  */
-export function ownGoal(gap = 0) {
-  const slot = (index, x) => x + index * gap;
-  return {
-    strokes: [
-      [...O, ...at(slot(1, 284), w), ...at(slot(2, 536), n)],
-      [...at(slot(3, 790), G), [slot(4, 1040), 60]],
-      [[slot(4, 1180), 70], ...at(slot(5, 1230), a), ...at(slot(6, 1392), l), [slot(6, 1528), 74]],
-    ],
-    ball: { x: slot(4, 1106), y: 62, r: 74 },
-  };
-}
+export const ownGoal = {
+  strokes: [
+    [...O, ...at(284, w), ...at(536, n)],
+    [...at(790, G), [1040, 60]],
+    [[1180, 70], ...at(1230, a), ...at(1392, l), [1528, 74]],
+  ],
+  ball: { x: 1106, y: 62, r: 74 },
+};

@@ -220,8 +220,9 @@ export default function App() {
       </header>
 
       <Hero onSettled={setSettled} />
-      {/* Pulled up into the blank margin the hero keeps below the lettering. */}
-      <div className="after-intro relative mx-6 -mt-7 mb-10 flex flex-col items-center gap-10 sm:-mt-12 sm:mb-14 sm:gap-14">
+      {/* Pulled up into the blank margin the hero keeps below the lettering, so
+          that lettering, link, members and Apps all look equally far apart. */}
+      <div className="after-intro relative mx-6 -mt-6.5 mb-10 flex flex-col items-center gap-10 sm:-mt-10.5 sm:mb-14 sm:gap-14">
         <RelaxinLink />
         <Members />
       </div>
