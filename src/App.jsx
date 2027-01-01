@@ -106,7 +106,7 @@ function ProjectSection({ id, category, label, projects, delayClass }) {
 
 function RelaxinLink() {
   return (
-    <section className="reveal reveal-2 -my-2.5 flex justify-center" aria-label="Get started">
+    <section className="-my-2.5" aria-label="Get started">
       <a
         className="group inline-flex items-center gap-2 py-2.5 text-[15px] font-semibold text-neutral-900 no-underline dark:text-neutral-50"
         href="https://relaxin.owngoal.dev"
@@ -220,11 +220,14 @@ export default function App() {
       </header>
 
       <Hero onSettled={setSettled} />
-      <Members />
+      {/* Pulled up into the blank margin the hero keeps below the lettering. */}
+      <div className="after-intro relative mx-6 -mt-7 mb-10 flex flex-col items-center gap-10 sm:-mt-12 sm:mb-14 sm:gap-14">
+        <RelaxinLink />
+        <Members />
+      </div>
 
       <main id="main" className="after-intro mx-auto w-full max-w-5xl px-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-12 pb-20">
-          <RelaxinLink />
           <ProjectSection
             id="apps-title"
             category="apps"

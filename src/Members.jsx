@@ -50,14 +50,13 @@ function Member({ login, id }) {
 }
 
 // Everyone side by side, in a new order on every visit. Avatars shrink to stay
-// on one line on the narrowest phones, and the row is pulled up into the blank
-// margin the hero keeps below the lettering.
+// on one line on the narrowest phones.
 export default function Members() {
   const [order] = useState(() => shuffle(members));
 
   return (
     <ul
-      className="after-intro relative mx-6 -mt-7 mb-10 flex list-none items-center justify-center gap-1.5 p-0 sm:-mt-12 sm:mb-14 sm:gap-3"
+      className="m-0 flex list-none items-center justify-center gap-1.5 p-0 sm:gap-3"
       aria-label="Members"
     >
       {order.map((member) => (
