@@ -1,18 +1,22 @@
-import { drawFlag } from './flags.js';
-import { goalBall, ownGoal, sample, studio } from './lettering.js';
+import { drawFlag } from './flag.js';
+import { ownGoal, sample } from './lettering.js';
 
 // Timeline, in seconds. The ball is simply there; at KICKOFF it rolls into the
-// word while two pens write both words and the page rises.
+// word while the pen writes around it and the page rises.
 export const KICKOFF = 0.3;
 const ROLL = 0.75;
-const WRITE = 1.25; // both words at once
+const WRITE = 1.25;
 const PEN_LIFT = 0.03;
 const SETTLE = 0.5;
-const FLAGS = [0.45, 1.35]; // start and finish, after KICKOFF
+const FLAG = [0.45, 1.35]; // start and finish, after KICKOFF
 
 // Matches the card column: max-w-3xl inside px-6.
 const CONTENT = 768;
 const GUTTER = 24;
+
+// Extra room between letters: none on a phone, opening up to this at full width.
+const GAP = 60;
+const PHONE = 342;
 
 const SLANT = 0.06;
 const WEIGHT = 48;
@@ -88,47 +92,39 @@ const extent = (strokes) => {
   return [Math.min(...xs), Math.max(...xs)];
 };
 
-/** Both words in one coordinate space, or just OwnGoal where there is no room for more. */
-function buildLetters(compact) {
-  const own = ownGoal.map((k) => sample(k, SLANT));
-  const stu = studio.map((k) => sample(k, SLANT));
-  const [o0, o1] = extent(own);
-  const [s0, s1] = extent(stu);
-  const dx = o1 + 96 - s0;
-  const measure = (pts) => ({
-    pts,
-    length: pts.reduce(
+function buildLetters(gap) {
+  const { strokes: knots, ball } = ownGoal(gap);
+  const strokes = knots.map((k) => {
+    const pts = sample(k, SLANT);
+    const length = pts.reduce(
       (sum, p, i) => (i ? sum + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0),
       0,
-    ),
+    );
+    return { pts, length };
   });
-  const words = compact ? [own] : [own, stu.map((s) => s.map(([x, y]) => [x + dx, y]))];
-  const lines = words.map((w) => w.map(measure));
 
-  // Both words start at KICKOFF and finish together. Within a word, time is
-  // proportional to length, with a beat whenever the pen lifts.
-  for (const line of lines) {
-    const total = line.reduce((sum, k) => sum + k.length, 0);
-    const writing = WRITE - PEN_LIFT * (line.length - 1);
-    let t = KICKOFF;
-    for (const k of line) {
-      k.from = t;
-      k.to = t + (k.length / total) * writing;
-      t = k.to + PEN_LIFT;
-    }
+  // Time is proportional to length, with a beat whenever the pen lifts.
+  const total = strokes.reduce((sum, k) => sum + k.length, 0);
+  const writing = WRITE - PEN_LIFT * (strokes.length - 1);
+  let t = KICKOFF;
+  for (const k of strokes) {
+    k.from = t;
+    k.to = t + (k.length / total) * writing;
+    t = k.to + PEN_LIFT;
   }
-  const strokes = lines.flat();
+  const [x0, x1] = extent(strokes.map((k) => k.pts));
+  const left = x0 - WEIGHT / 2;
+  const right = x1 + WEIGHT / 2;
   return {
     strokes,
-    left: o0 - WEIGHT / 2,
-    right: (compact ? o1 : s1 + dx) + WEIGHT / 2,
-    top: -560, // the flags; the letters themselves stop at -310
+    ball,
+    left,
+    right,
+    top: -620, // the flag; the letters themselves stop at -310
     bottom: 165,
-    // Floating clear of the lettering, one in each top corner.
-    flags: [
-      { x: o0 + 66, y: -345 },
-      { x: (compact ? o1 : s1 + dx) - 66, y: -345, flip: true },
-    ],
+    // Floating clear of the lettering, centred 35% of the way along it. The
+    // cloth flies to the right, so the foot of the stick sits left of centre.
+    flag: { x: mix(left, right, 0.35) - 45, y: -405 },
   };
 }
 
@@ -136,8 +132,8 @@ function buildLetters(compact) {
 
 export function createScene(width, viewport) {
   const compact = width < 640;
-  const L = buildLetters(compact);
   const room = Math.min(width - GUTTER * 2, CONTENT);
+  const L = buildLetters(GAP * span(room, PHONE, CONTENT));
   const s = room / (L.right - L.left);
   const tall = (L.bottom - L.top) * s;
   const bigR = Math.min(118, viewport * 0.16, width * 0.24);
@@ -145,7 +141,7 @@ export function createScene(width, viewport) {
   const cy = (L.top + L.bottom) / 2;
   const height = Math.max(tall, bigR * 2) + 120;
 
-  const seat = { x: goalBall.x + goalBall.y * SLANT, y: -goalBall.y, r: goalBall.r };
+  const seat = { x: L.ball.x + L.ball.y * SLANT, y: -L.ball.y, r: L.ball.r };
   const knock = L.strokes[1].to; // the line from the G reaches the ball
 
   function draw(ctx, t, dark, phase, energy) {
@@ -165,11 +161,8 @@ export function createScene(width, viewport) {
       ctx.stroke();
     }
 
-    L.flags.forEach((flag, i) => {
-      const from = KICKOFF + FLAGS[0] + i * 0.12;
-      const p = span(t, from, from + FLAGS[1] - FLAGS[0]);
-      drawFlag(ctx, { ...flag, p, phase: phase + i * 1.9, energy });
-    });
+    const p = span(t, KICKOFF + FLAG[0], KICKOFF + FLAG[1]);
+    drawFlag(ctx, { ...L.flag, p, phase, energy });
 
     const q = inOut(span(t, KICKOFF, KICKOFF + ROLL));
     const since = Math.max(0, t - knock);
@@ -186,7 +179,7 @@ export function createScene(width, viewport) {
   return {
     height,
     settledHeight: Math.round(tall + (compact ? 136 : 200)),
-    duration: Math.max(KICKOFF + WRITE, KICKOFF + FLAGS[1] + 0.12, knock + SETTLE * 2),
+    duration: Math.max(KICKOFF + WRITE, KICKOFF + FLAG[1], knock + SETTLE * 2),
     draw,
   };
 }

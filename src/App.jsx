@@ -8,6 +8,7 @@ import {
 } from './projects.js';
 import CategoryIcon from './brand/CategoryIcon.jsx';
 import Hero from './brand/Hero.jsx';
+import Members from './Members.jsx';
 
 function ArrowUpRight({ className = '' }) {
   return (
@@ -189,9 +190,19 @@ export default function App() {
           aria-label="OwnGoal Studio home"
         >
           <img src="/favicon.svg" alt="" width="20" height="20" className="h-5 w-5 dark:invert" />
-          <span className="text-sm font-semibold tracking-tight">OwnGoal Studio</span>
+          <span className="hidden text-sm font-semibold tracking-tight sm:inline">
+            OwnGoal Studio
+          </span>
         </a>
         <nav className="flex items-center gap-5 text-[13px] font-medium text-neutral-600 dark:text-neutral-300">
+          <a
+            className="no-underline transition hover:text-neutral-900 dark:hover:text-white"
+            href="https://blog.owngoal.dev"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Blog
+          </a>
           <a
             className="no-underline transition hover:text-neutral-900 dark:hover:text-white"
             href="https://github.com/owngoal-dev"
@@ -217,17 +228,8 @@ export default function App() {
         </nav>
       </header>
 
-      <Hero onSettled={setSettled}>
-        <a
-          className="after-intro absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 px-3 py-2 text-[13px] font-medium text-neutral-500 no-underline hover:text-neutral-900 sm:bottom-8 dark:text-neutral-400 dark:hover:text-white"
-          href="https://blog.owngoal.dev"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Blog
-          <ArrowUpRight className="h-3 w-3" />
-        </a>
-      </Hero>
+      <Hero onSettled={setSettled} />
+      <Members />
 
       <main id="main" className="after-intro mx-auto w-full max-w-5xl px-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-12 pb-8">
