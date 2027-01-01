@@ -9,7 +9,7 @@ const members = [
   { login: 'lbr77', id: 53066066 },
   { login: 'Lessica', id: 5410705 },
   { login: 'NyaMisty', id: 5344431 },
-  { login: 'Officeyutong', id: 9004058 },
+  { login: 'Officeyutong', id: 9004058, badge: '/trans-flag.svg' },
   { login: 'pattern-f', id: 48882723 },
 ];
 
@@ -22,7 +22,7 @@ function shuffle(items) {
   return result;
 }
 
-function Member({ login, id }) {
+function Member({ login, id, badge }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) return null;
@@ -30,7 +30,7 @@ function Member({ login, id }) {
   return (
     <li className="w-7 min-w-0 sm:w-9">
       <a
-        className="block transition duration-200 hover:-translate-y-0.5"
+        className="relative block transition duration-200 hover:-translate-y-0.5"
         href={`https://github.com/${login}`}
         target="_blank"
         rel="noreferrer"
@@ -44,6 +44,13 @@ function Member({ login, id }) {
           onError={() => setFailed(true)}
           className="aspect-square h-auto w-full rounded-full border border-black/10 bg-neutral-200 object-cover dark:border-white/15 dark:bg-neutral-800"
         />
+        {badge && (
+          <img
+            src={badge}
+            alt=""
+            className="absolute -right-0.5 -bottom-0.5 aspect-square w-[42%] rounded-full object-cover ring-[1.5px] ring-neutral-50 dark:ring-neutral-950"
+          />
+        )}
       </a>
     </li>
   );
