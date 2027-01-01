@@ -10,13 +10,10 @@ const PEN_LIFT = 0.03;
 const SETTLE = 0.5;
 const FLAG = [0.45, 1.35]; // start and finish, after KICKOFF
 
-// Matches the card column: max-w-3xl inside px-6.
-const CONTENT = 768;
+// The lettering has one fixed shape. It is this wide, short of the 768 of the
+// card column, and only shrinks, as a whole, where that does not fit.
+const LETTERING = 640;
 const GUTTER = 24;
-
-// Extra room between letters: none on a phone, opening up to this at full width.
-const GAP = 60;
-const PHONE = 342;
 
 const SLANT = 0.06;
 const WEIGHT = 48;
@@ -92,8 +89,7 @@ const extent = (strokes) => {
   return [Math.min(...xs), Math.max(...xs)];
 };
 
-function buildLetters(gap) {
-  const { strokes: knots, ball } = ownGoal(gap);
+function buildLetters({ strokes: knots, ball }) {
   const strokes = knots.map((k) => {
     const pts = sample(k, SLANT);
     const length = pts.reduce(
@@ -128,13 +124,13 @@ function buildLetters(gap) {
   };
 }
 
+const L = buildLetters(ownGoal);
+
 // ------------------------------------------------------------------- scene
 
 export function createScene(width, viewport) {
   const compact = width < 640;
-  const room = Math.min(width - GUTTER * 2, CONTENT);
-  const L = buildLetters(GAP * span(room, PHONE, CONTENT));
-  const s = room / (L.right - L.left);
+  const s = Math.min(width - GUTTER * 2, LETTERING) / (L.right - L.left);
   const tall = (L.bottom - L.top) * s;
   const bigR = Math.min(118, viewport * 0.16, width * 0.24);
   const cx = (L.left + L.right) / 2;
